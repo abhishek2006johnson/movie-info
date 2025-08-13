@@ -1,0 +1,286 @@
+/* movie.css
+   Dark / cinematic theme, responsive, grid/flex layout
+*/
+
+:root{
+  --bg:#07070a;
+  --card:#0f1114;
+  --muted:#9aa0a6;
+  --accent:#e6b12e; /* warm gold for stars/buttons */
+  --glass: rgba(255,255,255,0.03);
+  --shadow: 0 10px 25px rgba(0,0,0,0.6);
+  --container-max:1200px;
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #030305 0%, #0b0b0d 100%);
+  color:#e6e6e6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* Utility container */
+.container{
+  width:92%;
+  max-width:var(--container-max);
+  margin:0 auto;
+}
+
+/* Header */
+.site-header{
+  padding:18px 0;
+  background:transparent;
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.title h1{
+  font-family: "Montserrat", sans-serif;
+  font-weight:700;
+  margin:0;
+  letter-spacing:1px;
+  font-size:1.6rem;
+}
+.title .meta{
+  margin:4px 0 0;
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+/* CTA */
+.watch-btn{
+  background:linear-gradient(180deg, #ffb84d, #e6a62a);
+  border:0;
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow: 0 6px 20px rgba(230,166,42,0.14);
+}
+
+/* Banner */
+.banner{
+  position:relative;
+  min-height:360px;
+  margin-top:18px;
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  background-image: url("images/banner.jpeg");
+  background-position:center;
+  background-size:cover;
+}
+.banner-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(4,4,6,0.55), rgba(4,4,6,0.8));
+}
+.banner-content{
+  position:relative;
+  z-index:2;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  padding:40px 0;
+}
+.poster{
+  width:170px;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+  border:2px solid rgba(255,255,255,0.03);
+}
+.banner-text h2{
+  margin:0;
+  font-family: "Montserrat", sans-serif;
+  font-size:1.6rem;
+  letter-spacing:0.6px;
+}
+.tagline{
+  color:var(--muted);
+  margin:8px 0 0;
+}
+.quick-info{
+  margin-top:12px;
+  color:var(--muted);
+  display:flex;
+  gap:12px;
+  font-size:0.9rem;
+}
+
+/* Main grid layout */
+.main-grid{
+  display:grid;
+  grid-template-columns: 2fr 1fr;
+  gap:24px;
+  margin:28px 0 60px;
+}
+
+/* Card common */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:18px;
+  box-shadow: var(--shadow);
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+/* Synopsis */
+.synopsis h3{margin-top:0; font-size:1.15rem}
+
+/* Cast grid */
+.cast-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap:14px;
+  margin-top:12px;
+}
+.cast-card{
+  background:var(--glass);
+  padding:8px;
+  border-radius:10px;
+  text-align:center;
+  overflow:hidden;
+}
+.cast-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+  margin-bottom:8px;
+}
+.cast-card figcaption{color:var(--muted)}
+
+/* Reviews: scrollable */
+.reviews-scroll{
+  max-height:320px;
+  overflow:auto;
+  padding-right:6px; /* for scrollbar breathing room */
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:12px;
+}
+.review{
+  background: rgba(255,255,255,0.02);
+  padding:12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.review-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:8px;
+}
+.review-body{color:var(--muted); margin:0; font-size:0.95rem}
+
+/* CSS star rating (pure CSS)
+   Implementation: two layers of text '★★★★★' - base (muted) and fill (gold).
+   Fill width is set inline per rating.
+*/
+.stars{
+  position:relative;
+  display:inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-size:1rem;
+  line-height:1;
+  letter-spacing:2px;
+  width:100px;
+  height:18px;
+  overflow:hidden;
+}
+.stars .base{
+  color: rgba(255,255,255,0.15);
+  position:relative;
+  z-index:1;
+}
+.stars .fill{
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  z-index:2;
+  overflow:hidden;
+  color:var(--accent);
+  white-space:nowrap;
+  pointer-events:none;
+  /* Use the same characters via pseudo-element: */
+}
+.stars .fill::before{
+  content: "★★★★★";
+  font-family: "Montserrat", sans-serif;
+  font-size:1rem;
+  letter-spacing:2px;
+  color:var(--accent);
+  position:absolute;
+  left:0; top:0;
+}
+
+/* Where to watch */
+.platforms{
+  list-style:none;
+  padding:0;
+  margin:8px 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.platforms li{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color: #ff6600;
+  font-weight:500;
+}
+.platforms img{ width:36px; height:auto; filter:none}
+
+/* Footer */
+.site-footer{
+  margin-top:36px;
+  padding:18px 0;
+  border-top:1px solid rgba(255,255,255,0.03);
+}
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.studio-logo{ width:72px; height:auto; filter:grayscale(1)}
+
+/* Responsive */
+@media (max-width:900px){
+  .main-grid{ grid-template-columns: 1fr; }
+  .banner-content{ flex-direction:column; align-items:flex-start; padding:28px 0; }
+  .poster{ width:130px }
+  .stars{ width:84px }
+}
+
+/* small tweaks for accessibility focus */
+button:focus, a:focus { outline: 3px solid rgba(230,166,42,0.2); outline-offset:3px; border-radius:8px; }
+
+/* Rounded UI for small buttons/links */
+.btn-link{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.04);
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+}
